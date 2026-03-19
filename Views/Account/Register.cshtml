@@ -1,0 +1,211 @@
+@model SchoolManagementSystem.Models.RegisterViewModel
+@{
+    ViewData["Title"] = "Register";
+    Layout = "_Layout";
+}
+
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="brand-logo">🎓</div>
+        <h2>Create Account</h2>
+        <p class="auth-subtitle">Register your account</p>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert-custom-danger mb-3">
+                <i class="fas fa-exclamation-circle me-2"></i> @ViewBag.Error
+            </div>
+        }
+
+        <form asp-action="Register" method="post">
+            @Html.AntiForgeryToken()
+            <div class="mb-3">
+                <label class="form-label-custom">Full Name</label>
+                <input type="text" name="FullName" class="form-control form-control-custom" placeholder="Enter full name" value="@Model?.FullName" required />
+            </div>
+            <div class="mb-3">
+                <label class="form-label-custom">Email</label>
+                <input type="email" name="Email" class="form-control form-control-custom" placeholder="Enter email" value="@Model?.Email" required />
+            </div>
+            <div class="mb-3">
+                <label class="form-label-custom">Username</label>
+                <input type="text" name="Username" class="form-control form-control-custom" placeholder="Enter username" value="@Model?.Username" required />
+            </div>
+            <div class="mb-3">
+                <label class="form-label-custom">Role</label>
+                <select name="Role" id="roleSelect" class="form-control form-control-custom" required onchange="updateFormFields()">
+                    <option value="Student" selected="@(Model?.Role == SchoolManagementSystem.Models.UserRole.Student)">Student</option>
+                    <option value="Teacher" selected="@(Model?.Role == SchoolManagementSystem.Models.UserRole.Teacher)">Teacher</option>
+                    <option value="Parent" selected="@(Model?.Role == SchoolManagementSystem.Models.UserRole.Parent)">Parent</option>
+                </select>
+            </div>
+
+            <div id="studentFields" style="display:none; background-color:#f8f9fa; padding:15px; border-radius:8px; margin-bottom:15px;">
+                <h6 class="text-primary"><i class="fas fa-user-graduate me-1"></i> Student Details</h6>
+                <div class="mb-2">
+                    <label class="form-label-custom">Age</label>
+                    <input type="number" id="inputStudentAge" name="StudentAge" class="form-control form-control-custom" value="@Model?.StudentAge" min="3" max="25" />
+                </div>
+                <div class="mb-2">
+                    <label class="form-label-custom">Class</label>
+                    <select id="inputStudentClassId" name="StudentClassId" class="form-control form-control-custom">
+                        @if (ViewBag.Classes != null)
+                        {
+                            foreach (var c in (List<SchoolManagementSystem.Models.ClassRoom>)ViewBag.Classes)
+                            {
+                                <option value="@c.ClassId">@c.ClassName</option>
+                            }
+                        }
+                    </select>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label-custom">Parent Name (Optional)</label>
+                    <input type="text" id="inputParentName" name="ParentName" class="form-control form-control-custom" value="@Model?.ParentName" />
+                </div>
+            </div>
+
+            <div id="teacherFields" style="display:none; background-color:#f8f9fa; padding:15px; border-radius:8px; margin-bottom:15px;">
+                <h6 class="text-primary"><i class="fas fa-chalkboard-teacher me-1"></i> Teacher Details</h6>
+                <div class="mb-2">
+                    <label class="form-label-custom">Phone Number *</label>
+                    <input type="tel" id="inputTeacherPhone" name="TeacherPhone" class="form-control form-control-custom" placeholder="Enter 10-digit phone number" pattern="[0-9]{10}" maxlength="10" />
+                    <small class="text-muted">Enter exactly 10 digits</small>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label-custom">Subject *</label>
+                    <input type="text" id="inputTeacherSubject" name="TeacherSubject" class="form-control form-control-custom" placeholder="Enter subject (e.g., Mathematics, English, Science)" value="@Model?.TeacherSubject" />
+                </div>
+                <div class="mb-2">
+                    <label class="form-label-custom">Department *</label>
+                    <input type="text" id="inputTeacherDepartment" name="TeacherDepartment" class="form-control form-control-custom" placeholder="Enter department (e.g., Science, Arts, Commerce)" value="@Model?.TeacherDepartment" />
+                </div>
+            </div>
+
+            <div id="parentFields" style="display:none; background-color:#f8f9fa; padding:15px; border-radius:8px; margin-bottom:15px;">
+                <h6 class="text-primary"><i class="fas fa-child me-1"></i> Child Verification</h6>
+                <p class="text-muted" style="font-size:0.8rem;">Please provide your child's exact details to verify your account.</p>
+                <div class="mb-2">
+                    <label class="form-label-custom">Phone Number *</label>
+                    <input type="tel" id="inputParentPhone" name="ParentPhone" class="form-control form-control-custom" placeholder="Enter 10-digit phone number" pattern="[0-9]{10}" maxlength="10" />
+                    <small class="text-muted">Enter exactly 10 digits</small>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label-custom">Child Name</label>
+                    <input type="text" id="inputChildName" name="ChildName" class="form-control form-control-custom" value="@Model?.ChildName" />
+                </div>
+                <div class="mb-2">
+                    <label class="form-label-custom">Child Roll No</label>
+                    <input type="text" id="inputChildRollNo" name="ChildRollNo" class="form-control form-control-custom" value="@Model?.ChildRollNo" />
+                </div>
+                <div class="mb-2">
+                    <label class="form-label-custom">Child Enrollment No</label>
+                    <input type="text" id="inputChildEnrollNo" name="ChildEnrollmentNo" class="form-control form-control-custom" value="@Model?.ChildEnrollmentNo" />
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label-custom">Password</label>
+                <input type="password" name="Password" id="passwordField" class="form-control form-control-custom" placeholder="Enter password" required minlength="6" />
+                <small id="passwordHint" class="text-muted" style="font-size:0.8rem;">
+                    <i class="fas fa-info-circle me-1"></i>
+                    <span id="hintText">Password must start with 'S' (e.g., Spassword123)</span>
+                </small>
+            </div>
+            <div class="mb-3">
+                <label class="form-label-custom">Confirm Password</label>
+                <input type="password" name="ConfirmPassword" class="form-control form-control-custom" placeholder="Confirm password" required />
+            </div>
+            <button type="submit" class="btn btn-primary-custom w-100 py-2 mt-2">
+                <i class="fas fa-user-plus me-2"></i> Register
+            </button>
+        </form>
+        <div class="text-center mt-3">
+            <a href="@Url.Action("Login", "Account")" style="color: var(--primary-color); font-weight: 600;">
+                Already have an account? Login here
+            </a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    function updateFormFields() {
+        var role = document.getElementById('roleSelect').value;
+        var hintText = document.getElementById('hintText');
+        var rules = {
+            'Student': "Password must start with 'S' (e.g., Spassword123)",
+            'Teacher': "Password must start with 'T' (e.g., Tpassword123)",
+            'Parent': "Password must start with 'P' (e.g., Ppassword123)"
+        };
+        hintText.textContent = rules[role] || '';
+
+        var studentFields = document.getElementById('studentFields');
+        var teacherFields = document.getElementById('teacherFields');
+        var parentFields = document.getElementById('parentFields');
+        
+        // Hide all extra fields
+        studentFields.style.display = 'none';
+        teacherFields.style.display = 'none';
+        parentFields.style.display = 'none';
+
+        // Clear required from extra inputs
+        document.getElementById('inputStudentAge').required = false;
+        document.getElementById('inputTeacherPhone').required = false;
+        document.getElementById('inputTeacherSubject').required = false;
+        document.getElementById('inputTeacherDepartment').required = false;
+        document.getElementById('inputParentPhone').required = false;
+        document.getElementById('inputChildName').required = false;
+        document.getElementById('inputChildRollNo').required = false;
+        document.getElementById('inputChildEnrollNo').required = false;
+
+        if (role === 'Student') {
+            studentFields.style.display = 'block';
+            document.getElementById('inputStudentAge').required = true;
+        } else if (role === 'Teacher') {
+            teacherFields.style.display = 'block';
+            document.getElementById('inputTeacherPhone').required = true;
+            document.getElementById('inputTeacherSubject').required = true;
+            document.getElementById('inputTeacherDepartment').required = true;
+        } else if (role === 'Parent') {
+            parentFields.style.display = 'block';
+            document.getElementById('inputParentPhone').required = true;
+            document.getElementById('inputChildName').required = true;
+            document.getElementById('inputChildRollNo').required = true;
+            document.getElementById('inputChildEnrollNo').required = true;
+        }
+    }
+
+    // Phone number validation
+    document.addEventListener('DOMContentLoaded', function() {
+        var parentPhoneInput = document.getElementById('inputParentPhone');
+        var teacherPhoneInput = document.getElementById('inputTeacherPhone');
+        
+        function setupPhoneValidation(phoneInput) {
+            if (phoneInput) {
+                phoneInput.addEventListener('input', function(e) {
+                    // Remove non-digit characters
+                    this.value = this.value.replace(/\D/g, '');
+                    
+                    // Limit to 10 digits
+                    if (this.value.length > 10) {
+                        this.value = this.value.slice(0, 10);
+                    }
+                });
+
+                phoneInput.addEventListener('blur', function(e) {
+                    if (this.value.length > 0 && this.value.length !== 10) {
+                        this.setCustomValidity('Phone number must be exactly 10 digits');
+                    } else {
+                        this.setCustomValidity('');
+                    }
+                });
+            }
+        }
+        
+        setupPhoneValidation(parentPhoneInput);
+        setupPhoneValidation(teacherPhoneInput);
+    });
+
+    // Run on page load
+    updateFormFields();
+</script>
+}

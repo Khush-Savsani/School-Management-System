@@ -1,0 +1,57 @@
+@model SchoolManagementSystem.Models.SickLeave
+@{
+    ViewData["Title"] = "Apply Sick Leave";
+    var children = ViewBag.Children as List<SchoolManagementSystem.Models.Student>;
+}
+
+<div class="content-card" style="max-width:600px;">
+    <div class="card-header-custom">
+        <h5><i class="fas fa-plus-circle me-2"></i>Apply Sick Leave</h5>
+        <a href="@Url.Action("SickLeaves")" class="btn btn-sm btn-secondary"><i class="fas fa-arrow-left me-1"></i> Back</a>
+    </div>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert-custom-danger mb-3">
+            <i class="fas fa-exclamation-circle me-2"></i> @ViewBag.Error
+        </div>
+    }
+
+    <form asp-action="ApplyLeave" method="post">
+        @Html.AntiForgeryToken()
+        
+        <div class="mb-3">
+            <label class="form-label-custom">Child *</label>
+            <select name="StudentId" class="form-control form-control-custom" required>
+                <option value="">-- Select Child --</option>
+                @if(children != null)
+                {
+                    foreach(var child in children)
+                    {
+                        <option value="@child.StudentId" selected="@(Model?.StudentId == child.StudentId)">@child.Name</option>
+                    }
+                }
+            </select>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-md-6 mb-3">
+                <label class="form-label-custom">Start Date *</label>
+                <input type="date" name="StartDate" class="form-control form-control-custom" value="@(Model?.StartDate.ToString("yyyy-MM-dd") ?? DateTime.Today.ToString("yyyy-MM-dd"))" required min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label-custom">End Date *</label>
+                <input type="date" name="EndDate" class="form-control form-control-custom" value="@(Model?.EndDate.ToString("yyyy-MM-dd") ?? DateTime.Today.ToString("yyyy-MM-dd"))" required min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label-custom">Reason / Details *</label>
+            <textarea name="Reason" class="form-control form-control-custom" rows="4" placeholder="Briefly describe the illness..." required>@Model?.Reason</textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary-custom mt-2 w-100">
+            <i class="fas fa-paper-plane me-2"></i> Submit Application
+        </button>
+    </form>
+</div>

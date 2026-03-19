@@ -1,0 +1,16 @@
+@model SchoolManagementSystem.Models.Attendance
+@{ ViewData["Title"] = "Edit Attendance"; }
+<div class="content-card" style="max-width:500px;">
+    <div class="card-header-custom"><h5><i class="fas fa-edit me-2"></i>Edit Attendance</h5><a href="@Url.Action("Index")" class="btn btn-sm btn-secondary"><i class="fas fa-arrow-left me-1"></i> Back</a></div>
+    <form asp-action="Edit" method="post">@Html.AntiForgeryToken()
+        <input type="hidden" name="AttendanceId" value="@Model.AttendanceId" /><input type="hidden" name="StudentId" value="@Model.StudentId" />
+        <div class="mb-3"><label class="form-label-custom">Student</label><input type="text" class="form-control form-control-custom" value="@Model.StudentName" disabled /></div>
+        <div class="mb-3"><label class="form-label-custom">Date</label><input type="date" name="Date" class="form-control form-control-custom" value="@Model.Date.ToString("yyyy-MM-dd")" required /></div>
+        <div class="mb-3"><label class="form-label-custom">Status</label>
+            <select name="Status" class="form-control form-control-custom">
+                <option value="Present" selected="@(Model.Status==SchoolManagementSystem.Models.AttendanceStatus.Present)">Present</option>
+                <option value="Absent" selected="@(Model.Status==SchoolManagementSystem.Models.AttendanceStatus.Absent)">Absent</option>
+                <option value="Late" selected="@(Model.Status==SchoolManagementSystem.Models.AttendanceStatus.Late)">Late</option></select></div>
+        <button type="submit" class="btn btn-primary-custom mt-2"><i class="fas fa-save me-1"></i> Update</button>
+    </form>
+</div>

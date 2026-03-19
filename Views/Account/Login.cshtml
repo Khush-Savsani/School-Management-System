@@ -1,0 +1,47 @@
+@model SchoolManagementSystem.Models.LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+    Layout = "_Layout";
+}
+
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="brand-logo">🎓</div>
+        <h2>Welcome Back</h2>
+        <p class="auth-subtitle">Sign in to School Management System</p>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert-custom-danger mb-3">
+                <i class="fas fa-exclamation-circle me-2"></i> @ViewBag.Error
+            </div>
+        }
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert-custom-success mb-3">
+                <i class="fas fa-check-circle me-2"></i> @TempData["Success"]
+            </div>
+        }
+
+        <form asp-action="Login" method="post">
+            @Html.AntiForgeryToken()
+            <div class="mb-3">
+                <label class="form-label-custom">Username</label>
+                <input type="text" name="Username" class="form-control form-control-custom" placeholder="Enter username" required />
+            </div>
+            <div class="mb-3">
+                <label class="form-label-custom">Password</label>
+                <input type="password" name="Password" class="form-control form-control-custom" placeholder="Enter password" required />
+            </div>
+            <button type="submit" class="btn btn-primary-custom w-100 py-2 mt-2">
+                <i class="fas fa-sign-in-alt me-2"></i> Sign In
+            </button>
+        </form>
+        <div class="text-center mt-3">
+            <a href="@Url.Action("Register", "Account")" style="color: var(--primary-color); font-weight: 600;">
+                Don't have an account? Register here
+            </a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,23 @@
+@model List<SchoolManagementSystem.Models.ClassRoom>
+@{ ViewData["Title"] = "Classes"; }
+<div class="content-card">
+    <div class="card-header-custom">
+        <h5><i class="fas fa-school me-2"></i>Class List</h5>
+        <a href="@Url.Action("Create")" class="btn btn-primary-custom"><i class="fas fa-plus me-1"></i> Add Class</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table-custom">
+            <thead><tr><th>#</th><th>Class Name</th><th>Teacher</th><th>Actions</th></tr></thead>
+            <tbody>
+                @if (Model.Any()) { @foreach (var c in Model) {
+                    <tr><td>@c.ClassId</td><td><strong>@c.ClassName</strong></td><td>@(c.TeacherName ?? "Not Assigned")</td>
+                    <td>
+                        <a href="@Url.Action("Details", new { id = c.ClassId })" class="btn btn-sm-custom btn-view"><i class="fas fa-eye"></i></a>
+                        <a href="@Url.Action("Edit", new { id = c.ClassId })" class="btn btn-sm-custom btn-edit"><i class="fas fa-edit"></i></a>
+                        <a href="@Url.Action("Delete", new { id = c.ClassId })" class="btn btn-sm-custom btn-delete"><i class="fas fa-trash"></i></a>
+                    </td></tr>
+                } } else { <tr><td colspan="4" class="text-center text-muted py-4">No classes found.</td></tr> }
+            </tbody>
+        </table>
+    </div>
+</div>

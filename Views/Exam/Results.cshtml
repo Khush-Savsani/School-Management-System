@@ -1,0 +1,18 @@
+@model List<SchoolManagementSystem.Models.ExamResult>
+@{ ViewData["Title"] = "Exam Results"; }
+<div class="content-card">
+    <div class="card-header-custom"><h5><i class="fas fa-chart-bar me-2"></i>Results — @ViewBag.ExamName</h5>
+        <div>
+            <a href="@Url.Action("AddMarks", new { id = ViewBag.ExamId })" class="btn btn-sm btn-primary-custom me-1"><i class="fas fa-pen me-1"></i> Edit Marks</a>
+            <a href="@Url.Action("Index")" class="btn btn-sm btn-secondary"><i class="fas fa-arrow-left me-1"></i> Back</a>
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table class="table-custom"><thead><tr><th>#</th><th>Student</th><th>Subject</th><th>Marks</th><th>Percentage</th><th>Status</th></tr></thead>
+            <tbody>@if(Model.Any()){int idx=1;@foreach(var r in Model){var pct=r.TotalMarks>0?r.MarksObtained*100/r.TotalMarks:0;
+                <tr><td>@idx</td><td><strong>@r.StudentName</strong></td><td>@r.SubjectName</td><td>@r.MarksObtained / @r.TotalMarks</td>
+                <td><div class="progress" style="height:22px;"><div class="progress-bar @(pct>=50?"bg-success":"bg-danger")" style="width:@pct%">@pct%</div></div></td>
+                <td><span class="badge @(pct>=50?"bg-success":"bg-danger") px-2 py-1">@(pct>=50?"Pass":"Fail")</span></td></tr>idx++;}}
+                else{<tr><td colspan="6" class="text-center text-muted py-4">No results found.</td></tr>}</tbody></table>
+    </div>
+</div>

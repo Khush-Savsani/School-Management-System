@@ -1,0 +1,50 @@
+@model SchoolManagementSystem.Models.Student
+@{
+    ViewData["Title"] = "Edit Student";
+    var classes = ViewBag.Classes as List<SchoolManagementSystem.Models.ClassRoom>;
+    var parents = ViewBag.Parents as List<SchoolManagementSystem.Models.Parent>;
+}
+
+<div class="content-card" style="max-width:700px;">
+    <div class="card-header-custom">
+        <h5><i class="fas fa-edit me-2"></i>Edit Student</h5>
+        <a href="@Url.Action("Index")" class="btn btn-sm btn-secondary"><i class="fas fa-arrow-left me-1"></i> Back</a>
+    </div>
+
+    @if (ViewBag.Error != null) { <div class="alert-custom-danger mb-3"><i class="fas fa-exclamation-circle me-2"></i>@ViewBag.Error</div> }
+
+    <form asp-action="Edit" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="StudentId" value="@Model.StudentId" />
+        <div class="mb-3">
+            <label class="form-label-custom">Full Name *</label>
+            <input type="text" name="Name" class="form-control form-control-custom" value="@Model.Name" required />
+        </div>
+        <div class="row g-3">
+            <div class="col-md-6 mb-3">
+                <label class="form-label-custom">Email *</label>
+                <input type="email" name="Email" class="form-control form-control-custom" value="@Model.Email" required />
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label-custom">Age *</label>
+                <input type="number" name="Age" class="form-control form-control-custom" min="3" max="25" value="@Model.Age" required />
+            </div>
+        </div>
+        <div class="row g-3">
+            <div class="col-md-6 mb-3">
+                <label class="form-label-custom">Class *</label>
+                <select name="ClassId" class="form-control form-control-custom" required>
+                    @if (classes != null) { @foreach (var c in classes) { <option value="@c.ClassId" selected="@(Model.ClassId == c.ClassId)">@c.ClassName</option> } }
+                </select>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label-custom">Parent</label>
+                <select name="ParentId" class="form-control form-control-custom">
+                    <option value="">None</option>
+                    @if (parents != null) { @foreach (var p in parents) { <option value="@p.ParentId" selected="@(Model.ParentId == p.ParentId)">@p.Name</option> } }
+                </select>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary-custom mt-2"><i class="fas fa-save me-1"></i> Update Student</button>
+    </form>
+</div>

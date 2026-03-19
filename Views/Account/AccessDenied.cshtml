@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "Access Denied";
+}
+
+<div class="access-denied">
+    <i class="fas fa-lock"></i>
+    <h2>Access Denied</h2>
+    <p>You do not have permission to access this page. Please contact your administrator.</p>
+    <a href="@Url.Action("Index", "Dashboard")" class="btn btn-primary-custom">
+        <i class="fas fa-home me-2"></i> Go to Dashboard
+    </a>
+</div>

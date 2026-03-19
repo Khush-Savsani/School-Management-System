@@ -1,0 +1,59 @@
+@model List<SchoolManagementSystem.Models.SickLeave>
+@{
+    ViewData["Title"] = "Sick Leaves";
+}
+
+<div class="content-card">
+    <div class="card-header-custom">
+        <h5><i class="fas fa-notes-medical me-2"></i>Sick Leave Applications</h5>
+        <a href="@Url.Action("ApplyLeave")" class="btn btn-primary-custom"><i class="fas fa-plus me-1"></i> Apply Leave</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table-custom">
+            <thead>
+                <tr>
+                    <th>Child Name</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if(Model.Any())
+                {
+                    foreach(var leave in Model.OrderByDescending(l => l.StartDate))
+                    {
+                        <tr>
+                            <td><strong>@leave.StudentName</strong></td>
+                            <td>@leave.StartDate.ToString("MMM dd, yyyy")</td>
+                            <td>@leave.EndDate.ToString("MMM dd, yyyy")</td>
+                            <td>@(leave.Reason.Length > 30 ? leave.Reason.Substring(0,30) + "..." : leave.Reason)</td>
+                            <td>
+                                @if(leave.Status == "Pending")
+                                {
+                                    <span class="badge bg-warning text-dark px-2 py-1">Pending</span>
+                                }
+                                else if(leave.Status == "Approved")
+                                {
+                                    <span class="badge bg-success px-2 py-1">Approved</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger px-2 py-1">Rejected</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-4">No sick leave applications found.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

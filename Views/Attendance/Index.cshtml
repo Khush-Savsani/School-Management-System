@@ -1,0 +1,20 @@
+@model List<SchoolManagementSystem.Models.Attendance>
+@{ ViewData["Title"] = "Attendance"; var classes = ViewBag.Classes as List<SchoolManagementSystem.Models.ClassRoom>; }
+<div class="content-card">
+    <div class="card-header-custom">
+        <h5><i class="fas fa-clipboard-check me-2"></i>Attendance Records</h5>
+        <a href="@Url.Action("Mark")" class="btn btn-primary-custom"><i class="fas fa-plus me-1"></i> Mark Attendance</a>
+    </div>
+    <form method="get" class="row g-3 mb-4">
+        <div class="col-md-4"><select name="classId" class="form-control form-control-custom"><option value="">All Classes</option>@if(classes!=null){@foreach(var c in classes){<option value="@c.ClassId" selected="@(ViewBag.SelectedClassId!=null&&(int)ViewBag.SelectedClassId==c.ClassId)">@c.ClassName</option>}}</select></div>
+        <div class="col-md-4"><input type="date" name="date" class="form-control form-control-custom" value="@ViewBag.SelectedDate" /></div>
+        <div class="col-md-4"><button type="submit" class="btn btn-primary-custom w-100"><i class="fas fa-filter me-1"></i> Filter</button></div>
+    </form>
+    <div class="table-responsive">
+        <table class="table-custom"><thead><tr><th>#</th><th>Student</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>@if(Model.Any()){@foreach(var a in Model){<tr><td>@a.AttendanceId</td><td><strong>@a.StudentName</strong></td><td>@a.Date.ToString("MMM dd, yyyy")</td>
+                <td><span class="badge @(a.Status==SchoolManagementSystem.Models.AttendanceStatus.Present?"badge-present":a.Status==SchoolManagementSystem.Models.AttendanceStatus.Absent?"badge-absent":"badge-late") px-3 py-1">@a.Status</span></td>
+                <td><a href="@Url.Action("Edit",new{id=a.AttendanceId})" class="btn btn-sm-custom btn-edit"><i class="fas fa-edit"></i></a></td></tr>}}
+                else{<tr><td colspan="5" class="text-center text-muted py-4">No attendance records.</td></tr>}</tbody></table>
+    </div>
+</div>

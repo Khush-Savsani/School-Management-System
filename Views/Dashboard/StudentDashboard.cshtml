@@ -1,0 +1,138 @@
+@model SchoolManagementSystem.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "Student Dashboard";
+}
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="stat-card bg-gradient-primary">
+            <div class="stat-number">@Model.Subjects.Count</div>
+            <div class="stat-label">Subjects</div>
+            <i class="fas fa-book stat-icon"></i>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card bg-gradient-success">
+            <div class="stat-number">@(Model.AttendanceRecords.Count(a => a.Status == SchoolManagementSystem.Models.AttendanceStatus.Present))</div>
+            <div class="stat-label">Days Present</div>
+            <i class="fas fa-check-circle stat-icon"></i>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card bg-gradient-warning">
+            <div class="stat-number">@Model.Results.Count</div>
+            <div class="stat-label">Exam Results</div>
+            <i class="fas fa-file-alt stat-icon"></i>
+        </div>
+    </div>
+</div>
+
+@if(Model.CurrentStudent != null)
+{
+<div class="row g-4 mb-4">
+    <div class="col-12">
+        <div class="content-card">
+            <h5 class="text-primary mb-3"><i class="fas fa-id-card me-2"></i>My Identifiers</h5>
+            <div class="row">
+                <div class="col-md-6 mb-2">
+                    <strong>Roll Number:</strong> <span class="badge bg-secondary px-2 py-1">@Model.CurrentStudent.RollNo</span>
+                </div>
+                <div class="col-md-6 mb-2">
+                    <strong>Enrollment Number:</strong> <span class="badge bg-secondary px-2 py-1">@Model.CurrentStudent.EnrollmentNo</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+}
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="content-card">
+            <div class="card-header-custom">
+                <h5><i class="fas fa-book me-2"></i>My Subjects</h5>
+            </div>
+            @if (Model.Subjects.Any())
+            {
+                <table class="table-custom">
+                    <thead><tr><th>#</th><th>Subject</th></tr></thead>
+                    <tbody>
+                        @{ int idx = 1; }
+                        @foreach (var s in Model.Subjects)
+                        {
+                            <tr><td>@idx</td><td>@s.SubjectName</td></tr>
+                            idx++;
+                        }
+                    </tbody>
+                </table>
+            }
+            else { <p class="text-muted">No subjects.</p> }
+        </div>
+
+        <div class="content-card">
+            <div class="card-header-custom">
+                <h5><i class="fas fa-file-alt me-2"></i>My Results</h5>
+            </div>
+            @if (Model.Results.Any())
+            {
+                <table class="table-custom">
+                    <thead><tr><th>Exam</th><th>Subject</th><th>Marks</th><th>%</th></tr></thead>
+                    <tbody>
+                        @foreach (var r in Model.Results)
+                        {
+                            <tr>
+                                <td>@r.ExamName</td>
+                                <td>@r.SubjectName</td>
+                                <td>@r.MarksObtained / @r.TotalMarks</td>
+                                <td><span class="badge @(r.MarksObtained >= 50 ? "bg-success" : "bg-danger")">@((r.MarksObtained * 100 / r.TotalMarks))%</span></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else { <p class="text-muted">No results yet.</p> }
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="content-card">
+            <div class="card-header-custom">
+                <h5><i class="fas fa-clipboard-check me-2"></i>Recent Attendance</h5>
+            </div>
+            @if (Model.AttendanceRecords.Any())
+            {
+                <table class="table-custom">
+                    <thead><tr><th>Date</th><th>Status</th></tr></thead>
+                    <tbody>
+                        @foreach (var a in Model.AttendanceRecords.OrderByDescending(x => x.Date).Take(10))
+                        {
+                            <tr>
+                                <td>@a.Date.ToString("MMM dd, yyyy")</td>
+                                <td>
+                                    <span class="badge @(a.Status == SchoolManagementSystem.Models.AttendanceStatus.Present ? "badge-present" : a.Status == SchoolManagementSystem.Models.AttendanceStatus.Absent ? "badge-absent" : "badge-late") px-3 py-1">
+                                        @a.Status
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else { <p class="text-muted">No attendance records.</p> }
+        </div>
+
+        <div class="content-card">
+            <div class="card-header-custom">
+                <h5><i class="fas fa-bullhorn me-2"></i>Announcements</h5>
+            </div>
+            @foreach (var a in Model.RecentAnnouncements)
+            {
+                <div class="announcement-item">
+                    <h6>@a.Title</h6>
+                    <p class="mb-1" style="font-size:0.85rem;">@a.Content</p>
+                    <small>@a.Date.ToString("MMM dd, yyyy")</small>
+                </div>
+            }
+        </div>
+    </div>
+</div>

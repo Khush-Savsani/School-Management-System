@@ -1,0 +1,95 @@
+@model SchoolManagementSystem.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "Teacher Dashboard";
+}
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="stat-card bg-gradient-primary">
+            <div class="stat-number">@Model.AssignedClasses.Count</div>
+            <div class="stat-label">My Classes</div>
+            <i class="fas fa-school stat-icon"></i>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card bg-gradient-success">
+            <div class="stat-number">@Model.AssignedStudents.Count</div>
+            <div class="stat-label">My Students</div>
+            <i class="fas fa-user-graduate stat-icon"></i>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card bg-gradient-info">
+            <div class="stat-number">@Model.RecentAnnouncements.Count</div>
+            <div class="stat-label">Announcements</div>
+            <i class="fas fa-bullhorn stat-icon"></i>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="content-card">
+            <div class="card-header-custom">
+                <h5><i class="fas fa-school me-2"></i>My Classes</h5>
+            </div>
+            @if (Model.AssignedClasses.Any())
+            {
+                <table class="table-custom">
+                    <thead>
+                        <tr><th>Class Name</th><th>Actions</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var c in Model.AssignedClasses)
+                        {
+                            <tr>
+                                <td>@c.ClassName</td>
+                                <td>
+                                    <a href="@Url.Action("Mark", "Attendance")" class="btn btn-sm-custom btn-view">
+                                        <i class="fas fa-clipboard-check"></i> Attendance
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else { <p class="text-muted">No classes assigned.</p> }
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="content-card">
+            <div class="card-header-custom">
+                <h5><i class="fas fa-user-graduate me-2"></i>My Students</h5>
+            </div>
+            @if (Model.AssignedStudents.Any())
+            {
+                <table class="table-custom">
+                    <thead>
+                        <tr><th>Name</th><th>Email</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var s in Model.AssignedStudents)
+                        {
+                            <tr><td>@s.Name</td><td>@s.Email</td></tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else { <p class="text-muted">No students found.</p> }
+        </div>
+
+        <div class="content-card">
+            <div class="card-header-custom">
+                <h5><i class="fas fa-bullhorn me-2"></i>Recent Announcements</h5>
+            </div>
+            @foreach (var a in Model.RecentAnnouncements)
+            {
+                <div class="announcement-item">
+                    <h6>@a.Title</h6>
+                    <small>@a.Date.ToString("MMM dd, yyyy")</small>
+                </div>
+            }
+        </div>
+    </div>
+</div>

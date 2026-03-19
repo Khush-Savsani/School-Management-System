@@ -1,0 +1,98 @@
+@model SchoolManagementSystem.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4 col-lg-2">
+        <div class="stat-card bg-gradient-primary">
+            <div class="stat-number">@Model.TotalStudents</div>
+            <div class="stat-label">Students</div>
+            <i class="fas fa-user-graduate stat-icon"></i>
+        </div>
+    </div>
+    <div class="col-md-4 col-lg-2">
+        <div class="stat-card bg-gradient-success">
+            <div class="stat-number">@Model.TotalTeachers</div>
+            <div class="stat-label">Teachers</div>
+            <i class="fas fa-chalkboard-teacher stat-icon"></i>
+        </div>
+    </div>
+    <div class="col-md-4 col-lg-2">
+        <div class="stat-card bg-gradient-warning">
+            <div class="stat-number">@Model.TotalClasses</div>
+            <div class="stat-label">Classes</div>
+            <i class="fas fa-school stat-icon"></i>
+        </div>
+    </div>
+    <div class="col-md-4 col-lg-2">
+        <div class="stat-card bg-gradient-danger">
+            <div class="stat-number">@Model.TotalSubjects</div>
+            <div class="stat-label">Subjects</div>
+            <i class="fas fa-book stat-icon"></i>
+        </div>
+    </div>
+    <div class="col-md-4 col-lg-2">
+        <div class="stat-card bg-gradient-secondary">
+            <div class="stat-number">@Model.TotalParents</div>
+            <div class="stat-label">Parents</div>
+            <i class="fas fa-user-friends stat-icon"></i>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="content-card">
+            <div class="card-header-custom">
+                <h5><i class="fas fa-bullhorn me-2"></i>Recent Announcements</h5>
+                <a href="@Url.Action("Index", "Announcement")" class="btn btn-sm btn-primary-custom">View All</a>
+            </div>
+            @if (Model.RecentAnnouncements.Any())
+            {
+                @foreach (var a in Model.RecentAnnouncements)
+                {
+                    <div class="announcement-item">
+                        <h6>@a.Title</h6>
+                        <p class="mb-1" style="font-size:0.85rem;">@a.Content</p>
+                        <small>@a.Date.ToString("MMM dd, yyyy") — by @a.CreatedBy</small>
+                    </div>
+                }
+            }
+            else
+            {
+                <p class="text-muted">No announcements yet.</p>
+            }
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="content-card">
+            <div class="card-header-custom">
+                <h5><i class="fas fa-calendar-alt me-2"></i>Upcoming Events</h5>
+                <a href="@Url.Action("Index", "Event")" class="btn btn-sm btn-primary-custom">View All</a>
+            </div>
+            @if (Model.UpcomingEvents.Any())
+            {
+                @foreach (var e in Model.UpcomingEvents)
+                {
+                    <div class="event-item">
+                        <div class="event-date">
+                            <div class="day">@e.Date.Day</div>
+                            <div class="month">@e.Date.ToString("MMM")</div>
+                        </div>
+                        <div>
+                            <strong>@e.Title</strong>
+                            <div style="font-size:0.8rem; color: var(--text-secondary);">
+                                <i class="fas fa-map-marker-alt me-1"></i>@e.Location
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <p class="text-muted">No upcoming events.</p>
+            }
+        </div>
+    </div>
+</div>

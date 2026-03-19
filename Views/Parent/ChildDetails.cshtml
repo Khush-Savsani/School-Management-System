@@ -1,0 +1,41 @@
+@model SchoolManagementSystem.Models.Student
+@{
+    ViewData["Title"] = "Child Details";
+    var attendance = ViewBag.Attendance as List<SchoolManagementSystem.Models.Attendance>;
+    var results = ViewBag.Results as List<SchoolManagementSystem.Models.ExamResult>;
+    var announcements = ViewBag.Announcements as List<SchoolManagementSystem.Models.Announcement>;
+}
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="content-card">
+            <div class="card-header-custom"><h5><i class="fas fa-user-graduate me-2"></i>@Model.Name</h5></div>
+            <table class="table-custom">
+                <tr><td><strong>Email</strong></td><td>@Model.Email</td></tr>
+                <tr><td><strong>Age</strong></td><td>@Model.Age</td></tr>
+                <tr><td><strong>Class</strong></td><td><span class="badge bg-primary px-2 py-1">@Model.ClassName</span></td></tr>
+            </table>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <div class="content-card">
+            <div class="card-header-custom"><h5><i class="fas fa-clipboard-check me-2"></i>Attendance</h5></div>
+            @if(attendance!=null&&attendance.Any()){
+                <table class="table-custom"><thead><tr><th>Date</th><th>Status</th></tr></thead>
+                <tbody>@foreach(var a in attendance.OrderByDescending(x=>x.Date).Take(10)){<tr><td>@a.Date.ToString("MMM dd, yyyy")</td>
+                    <td><span class="badge @(a.Status==SchoolManagementSystem.Models.AttendanceStatus.Present?"badge-present":a.Status==SchoolManagementSystem.Models.AttendanceStatus.Absent?"badge-absent":"badge-late") px-3 py-1">@a.Status</span></td></tr>}</tbody></table>
+            }else{<p class="text-muted">No attendance records.</p>}
+        </div>
+
+        <div class="content-card">
+            <div class="card-header-custom"><h5><i class="fas fa-file-alt me-2"></i>Exam Results</h5></div>
+            @if(results!=null&&results.Any()){
+                <table class="table-custom"><thead><tr><th>Exam</th><th>Subject</th><th>Marks</th><th>%</th></tr></thead>
+                <tbody>@foreach(var r in results){var pct=r.TotalMarks>0?r.MarksObtained*100/r.TotalMarks:0;
+                    <tr><td>@r.ExamName</td><td>@r.SubjectName</td><td>@r.MarksObtained/@r.TotalMarks</td>
+                    <td><span class="badge @(pct>=50?"bg-success":"bg-danger")">@pct%</span></td></tr>}</tbody></table>
+            }else{<p class="text-muted">No results yet.</p>}
+        </div>
+    </div>
+</div>
+<div class="mt-3"><a href="@Url.Action("Index")" class="btn btn-secondary"><i class="fas fa-arrow-left me-1"></i> Back to Children</a></div>

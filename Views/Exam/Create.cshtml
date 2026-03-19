@@ -1,0 +1,15 @@
+@model SchoolManagementSystem.Models.Exam
+@{ ViewData["Title"] = "Create Exam"; var subjects = ViewBag.Subjects as List<SchoolManagementSystem.Models.Subject>; var classes = ViewBag.Classes as List<SchoolManagementSystem.Models.ClassRoom>; }
+<div class="content-card" style="max-width:600px;">
+    <div class="card-header-custom"><h5><i class="fas fa-plus me-2"></i>Create Exam</h5><a href="@Url.Action("Index")" class="btn btn-sm btn-secondary"><i class="fas fa-arrow-left me-1"></i> Back</a></div>
+    @if (ViewBag.Error != null) { <div class="alert-custom-danger mb-3"><i class="fas fa-exclamation-circle me-2"></i>@ViewBag.Error</div> }
+    <form asp-action="Create" method="post">@Html.AntiForgeryToken()
+        <div class="mb-3"><label class="form-label-custom">Exam Name *</label><input type="text" name="ExamName" class="form-control form-control-custom" value="@Model?.ExamName" required /></div>
+        <div class="row g-3">
+            <div class="col-md-6 mb-3"><label class="form-label-custom">Subject *</label><select name="SubjectId" class="form-control form-control-custom" required><option value="">Select Subject</option>@if(subjects!=null){@foreach(var s in subjects){<option value="@s.SubjectId">@s.SubjectName (@s.ClassName)</option>}}</select></div>
+            <div class="col-md-6 mb-3"><label class="form-label-custom">Class *</label><select name="ClassId" class="form-control form-control-custom" required><option value="">Select Class</option>@if(classes!=null){@foreach(var c in classes){<option value="@c.ClassId">@c.ClassName</option>}}</select></div>
+        </div>
+        <div class="mb-3"><label class="form-label-custom">Date *</label><input type="date" name="Date" class="form-control form-control-custom" value="@DateTime.Today.ToString("yyyy-MM-dd")" required /></div>
+        <button type="submit" class="btn btn-primary-custom mt-2"><i class="fas fa-save me-1"></i> Create Exam</button>
+    </form>
+</div>

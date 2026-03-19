@@ -1,0 +1,14 @@
+@model List<SchoolManagementSystem.Models.Exam>
+@{ ViewData["Title"] = "Exams"; }
+<div class="content-card">
+    <div class="card-header-custom"><h5><i class="fas fa-file-alt me-2"></i>Exam List</h5>
+        @if(Context.Request.Cookies["UserRole"]=="Admin" || Context.Request.Cookies["UserRole"]=="Teacher"){<a href="@Url.Action("Create")" class="btn btn-primary-custom"><i class="fas fa-plus me-1"></i> Create Exam</a>}</div>
+    <div class="table-responsive">
+        <table class="table-custom"><thead><tr><th>#</th><th>Exam Name</th><th>Subject</th><th>Class</th><th>Date</th><th>Actions</th></tr></thead>
+            <tbody>@if(Model.Any()){@foreach(var e in Model){<tr><td>@e.ExamId</td><td><strong>@e.ExamName</strong></td>
+                <td><span class="badge bg-info px-2 py-1">@e.SubjectName</span></td><td>@e.ClassName</td><td>@e.Date.ToString("MMM dd, yyyy")</td>
+                <td><a href="@Url.Action("Results",new{id=e.ExamId})" class="btn btn-sm-custom btn-view"><i class="fas fa-chart-bar"></i> Results</a>
+                <a href="@Url.Action("AddMarks",new{id=e.ExamId})" class="btn btn-sm-custom btn-edit"><i class="fas fa-pen"></i> Marks</a></td></tr>}}
+                else{<tr><td colspan="6" class="text-center text-muted py-4">No exams found.</td></tr>}</tbody></table>
+    </div>
+</div>

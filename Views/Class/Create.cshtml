@@ -1,0 +1,12 @@
+@model SchoolManagementSystem.Models.ClassRoom
+@{ ViewData["Title"] = "Add Class"; var teachers = ViewBag.Teachers as List<SchoolManagementSystem.Models.Teacher>; }
+<div class="content-card" style="max-width:600px;">
+    <div class="card-header-custom"><h5><i class="fas fa-plus me-2"></i>Add New Class</h5><a href="@Url.Action("Index")" class="btn btn-sm btn-secondary"><i class="fas fa-arrow-left me-1"></i> Back</a></div>
+    @if (ViewBag.Error != null) { <div class="alert-custom-danger mb-3"><i class="fas fa-exclamation-circle me-2"></i>@ViewBag.Error</div> }
+    <form asp-action="Create" method="post">@Html.AntiForgeryToken()
+        <div class="mb-3"><label class="form-label-custom">Class Name *</label><input type="text" name="ClassName" class="form-control form-control-custom" value="@Model?.ClassName" required /></div>
+        <div class="mb-3"><label class="form-label-custom">Teacher</label>
+            <select name="TeacherId" class="form-control form-control-custom"><option value="">Select Teacher</option>@if(teachers!=null){@foreach(var t in teachers){<option value="@t.TeacherId">@t.Name</option>}}</select></div>
+        <button type="submit" class="btn btn-primary-custom mt-2"><i class="fas fa-save me-1"></i> Save Class</button>
+    </form>
+</div>

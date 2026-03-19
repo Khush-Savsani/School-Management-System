@@ -1,0 +1,59 @@
+@model SchoolManagementSystem.Models.AttendanceMarkViewModel
+@{ ViewData["Title"] = "Mark Attendance"; var classes = ViewBag.Classes as List<SchoolManagementSystem.Models.ClassRoom>; }
+<div class="content-card">
+    <div class="card-header-custom">
+        <h5><i class="fas fa-clipboard-check me-2"></i>Mark Attendance</h5>
+        <a href="@Url.Action("Index")" class="btn btn-sm btn-secondary"><i class="fas fa-arrow-left me-1"></i> Back</a>
+    </div>
+
+    <form asp-action="LoadStudents" method="post" class="row g-3 mb-4">
+        @Html.AntiForgeryToken()
+        <div class="col-md-5">
+            <label class="form-label-custom">Select Class *</label>
+            <select name="classId" class="form-control form-control-custom" required>
+                <option value="">Select Class</option>
+                @if(classes!=null){@foreach(var c in classes){<option value="@c.ClassId" selected="@(Model.ClassId==c.ClassId)">@c.ClassName</option>}}
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label-custom">Date *</label>
+            <input type="date" name="date" class="form-control form-control-custom" value="@Model.Date.ToString("yyyy-MM-dd")" required />
+        </div>
+        <div class="col-md-3 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary-custom w-100"><i class="fas fa-users me-1"></i> Load Students</button>
+        </div>
+    </form>
+
+    @if (Model.Entries != null && Model.Entries.Any())
+    {
+        <form asp-action="SaveAttendance" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="ClassId" value="@Model.ClassId" />
+            <input type="hidden" name="Date" value="@Model.Date.ToString("yyyy-MM-dd")" />
+            <table class="table-custom">
+                <thead><tr><th>#</th><th>Student</th><th>Status</th></tr></thead>
+                <tbody>
+                    @for (int i = 0; i < Model.Entries.Count; i++)
+                    {
+                        <tr>
+                            <td>@(i + 1)</td>
+                            <td>
+                                <strong>@Model.Entries[i].StudentName</strong>
+                                <input type="hidden" name="Entries[@i].StudentId" value="@Model.Entries[i].StudentId" />
+                                <input type="hidden" name="Entries[@i].StudentName" value="@Model.Entries[i].StudentName" />
+                            </td>
+                            <td>
+                                <select name="Entries[@i].Status" class="form-control form-control-custom" style="width:150px;">
+                                    <option value="Present" selected="@(Model.Entries[i].Status==SchoolManagementSystem.Models.AttendanceStatus.Present)">Present</option>
+                                    <option value="Absent" selected="@(Model.Entries[i].Status==SchoolManagementSystem.Models.AttendanceStatus.Absent)">Absent</option>
+                                    <option value="Late" selected="@(Model.Entries[i].Status==SchoolManagementSystem.Models.AttendanceStatus.Late)">Late</option>
+                                </select>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <button type="submit" class="btn btn-primary-custom mt-3"><i class="fas fa-save me-1"></i> Save Attendance</button>
+        </form>
+    }
+</div>

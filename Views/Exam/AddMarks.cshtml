@@ -1,0 +1,16 @@
+@model SchoolManagementSystem.Models.ExamResultEntryViewModel
+@{ ViewData["Title"] = "Add Marks"; }
+<div class="content-card">
+    <div class="card-header-custom"><h5><i class="fas fa-pen me-2"></i>Add Marks — @Model.ExamName</h5><a href="@Url.Action("Index")" class="btn btn-sm btn-secondary"><i class="fas fa-arrow-left me-1"></i> Back</a></div>
+    <form asp-action="AddMarks" method="post">@Html.AntiForgeryToken()
+        <input type="hidden" name="ExamId" value="@Model.ExamId" /><input type="hidden" name="ExamName" value="@Model.ExamName" />
+        <table class="table-custom"><thead><tr><th>#</th><th>Student</th><th>Marks Obtained</th><th>Total Marks</th></tr></thead>
+            <tbody>@for(int i=0;i<Model.Entries.Count;i++){<tr><td>@(i+1)</td>
+                <td><strong>@Model.Entries[i].StudentName</strong>
+                    <input type="hidden" name="Entries[@i].StudentId" value="@Model.Entries[i].StudentId" />
+                    <input type="hidden" name="Entries[@i].StudentName" value="@Model.Entries[i].StudentName" /></td>
+                <td><input type="number" name="Entries[@i].MarksObtained" class="form-control form-control-custom" style="width:120px;" min="0" max="100" value="@Model.Entries[i].MarksObtained" required /></td>
+                <td><input type="number" name="Entries[@i].TotalMarks" class="form-control form-control-custom" style="width:120px;" min="1" max="100" value="@Model.Entries[i].TotalMarks" required /></td></tr>}</tbody></table>
+        <button type="submit" class="btn btn-primary-custom mt-3"><i class="fas fa-save me-1"></i> Save Marks</button>
+    </form>
+</div>

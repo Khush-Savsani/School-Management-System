@@ -1,0 +1,10 @@
+@model SchoolManagementSystem.Models.ClassRoom
+@{ ViewData["Title"] = "Delete Class"; }
+<div class="content-card" style="max-width:500px; margin:0 auto;">
+    <div class="delete-confirm"><i class="fas fa-exclamation-triangle"></i><h3>Delete Class</h3>
+        <p class="text-muted mb-3">Are you sure you want to delete <strong>@Model.ClassName</strong>?</p>
+        <form asp-action="Delete" method="post">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@Model.ClassId" />
+            <button type="submit" class="btn btn-sm-custom btn-delete px-4 py-2 me-2"><i class="fas fa-trash me-1"></i> Yes, Delete</button>
+            <a href="@Url.Action("Index")" class="btn btn-secondary px-4 py-2">Cancel</a></form>
+    </div>
+</div>

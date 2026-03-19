@@ -1,0 +1,33 @@
+@model List<SchoolManagementSystem.Models.Teacher>
+@{ ViewData["Title"] = "Teachers"; }
+
+<div class="content-card">
+    <div class="card-header-custom">
+        <h5><i class="fas fa-chalkboard-teacher me-2"></i>Teacher List</h5>
+        <a href="@Url.Action("Create")" class="btn btn-primary-custom"><i class="fas fa-plus me-1"></i> Add Teacher</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table-custom">
+            <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Phone</th><th>Subject</th><th>Department</th><th>Class</th><th>Actions</th></tr></thead>
+            <tbody>
+                @if (Model.Any())
+                {
+                    @foreach (var t in Model)
+                    {
+                        <tr>
+                            <td>@t.TeacherId</td><td><strong>@t.Name</strong></td><td>@t.Email</td><td>@t.Phone</td>
+                            <td><span class="badge bg-info px-2 py-1">@t.Subject</span></td><td>@t.Department</td>
+                            <td>@(t.ClassName ?? "N/A")</td>
+                            <td>
+                                <a href="@Url.Action("Details", new { id = t.TeacherId })" class="btn btn-sm-custom btn-view"><i class="fas fa-eye"></i></a>
+                                <a href="@Url.Action("Edit", new { id = t.TeacherId })" class="btn btn-sm-custom btn-edit"><i class="fas fa-edit"></i></a>
+                                <a href="@Url.Action("Delete", new { id = t.TeacherId })" class="btn btn-sm-custom btn-delete"><i class="fas fa-trash"></i></a>
+                            </td>
+                        </tr>
+                    }
+                }
+                else { <tr><td colspan="8" class="text-center text-muted py-4">No teachers found.</td></tr> }
+            </tbody>
+        </table>
+    </div>
+</div>
